@@ -1,0 +1,142 @@
+Para iniciar o mongodb no cmd, digite:
+mongosh
+
+Para criar um banco de dados:
+use primeirobanco
+
+Para criar uma collection:
+db.primeiracollection.insertOne({ nome: "Matheus", idade: 30 })
+
+Para verificar os bancos que existem:
+show dbs
+
+Para usar o dado que foi gravado na collection:
+db.primeiracollection
+
+Para encontrar o dado que foi gravado na collection:
+db.primeiracollection.findOne({})
+
+Vamos inserir um dado nessa mesma collection:
+db.primeiracollection.insertOne({ nome: "João", idade: 32, profissao: "Programador" })
+
+Para ver todos os dados que estão na collection:
+db.primeiracollection.find()
+
+Criar um segundo banco de dados:
+use segundobanco
+
+Criando uma collection nesse segundo banco:
+db.teste.insertOne({ number: 5 })
+
+Comando para ver em qual banco estou:
+db
+
+Criando terceiro banco:
+use terceirobanco
+
+Criando uma collection com dado no terceiro banco:
+db.testeterceiro.insertOne({ b: 10 })
+
+Criando um quarto banco de dados:
+use quartobanco
+
+Criando collection e dados:
+db.pessoas.insertOne ({ nome: "Marcia" })
+db.pessoas.insertOne ({ nome: "João" })
+db.pessoas.insertOne ({ nome: "João Vinicius" })
+
+Mostrar os dados salvos na collection acima:
+db.pessoas.find()
+
+Buscando pelo dado exato, passando a chave valor do mesmo:
+db.pessoas.find({ nome: "Marcia" })
+
+Vamos criar uma collection complexa:
+db.pessoas.insertOne({ nome: "Luiza",
+idade: 22,
+hobbies: ["Programar", "Ler", "Correr", "Jogar"],
+profissao: "Programadora",
+esta_trabalhando: true
+})
+
+Para ver todos os dados de forma organizada:
+db.pessoas.find().pretty()
+
+Criando um quinto banco:
+use quintobanco
+
+Determinando tamanho e máximo registro da collection:
+db.createCollection("minhacolecao", { capped: true, size: 1000, max: 3 }) 
+
+Inserindo dados na collection:
+db.minhacolecao.insertOne({ a: 1 })
+db.minhacolecao.insertOne({ a: 21 })
+db.minhacolecao.insertOne({ a: 221 })
+
+Mostrar os dados da collection:
+db.minhacolecao.find()
+
+Inserir mais um dado na collection:
+db.minhacolecao.insertOne({ a: 7 })
+
+Exibindo collections:
+show collections
+
+Criando nova coleção limitada
+db.createCollection("minhacolecao2", {capped: true, size: 100, max: 3 })
+
+Excluir a collection:
+db.minhacolecao2.drop()
+
+Excluindo banco de dados:
+db.dropDatabase()
+
+Se eu quiser excluir um banco existente, acesso ele:
+use terceirobanco
+
+Comando para criar um banco e collection, importando dados:
+mongoimport --db biblioteca --collection livros --file livros-tecnologia.json --jsonArray
+
+Entrar no banco importado:
+use biblioteca
+
+Comando para contar quantos dados tem na collection:
+db.livros.countDocuments()
+
+Ver todos os livros na tela:
+db.livros.find().forEach(printjson)
+
+Ver todos os documentos em ordem crescente:
+db.livros.find({} ,
+{
+    _id: 0,
+    id: 1,
+    isbn: 1,
+    titulo: 1,
+    autor: 1,
+    numerodepaginas: 1,
+    datadapublicacao: 1
+}).sort({ id: 1 }).forEach(printjson)
+
+Exportar os documentos da collection para um arquivo JSON:
+mongoexport --uri mongodb://127.0.0.1:27017 -d biblioteca -c livros --jsonArray -o livrosExemplo.json
+
+
+Criar um novo banco de dados:
+use meuBanco
+
+Criar uma collection com um documento:
+db.pessoas.insertOne({ nome: "Thomas", idade: 25 })
+
+Mostrando a collection:
+show collections
+
+Criando mais uma collection com um documento:
+db.enderecos.insertOne({ rua: "Rua Flores", numero: 22 })
+
+Ver o que tá dentro da collection, ou seja, do documento:
+db.enderecos.find()
+
+Exportando o banco de dados acima (caminho da pasta):
+mongodump -d meuBanco -o meuBanco
+
