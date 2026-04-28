@@ -2,7 +2,7 @@ Para iniciar o mongodb no cmd, digite:
 mongosh
 
 Para criar um banco de dados:
-use primeirobanco
+use primeirobanco   
 
 Para criar uma collection:
 db.primeiracollection.insertOne({ nome: "Matheus", idade: 30 })
@@ -137,6 +137,251 @@ db.enderecos.insertOne({ rua: "Rua Flores", numero: 22 })
 Ver o que tá dentro da collection, ou seja, do documento:
 db.enderecos.find()
 
-Exportando o banco de dados acima (caminho da pasta):
+Exportando o banco de dados acima (caminho da pasta) backup:
 mongodump -d meuBanco -o meuBanco
 
+Excluir o banco de dados:
+db.dropDatabase()
+
+Restaurando um banco de dados via backup (caminho da pasta) restore:
+mongorestore meuBanco
+
+Monitorando o mongodb (caminho da pasta):
+mongostat
+
+Criando um documento:
+db.pessoas.insertOne({ nome: "Wecton", idade:20 })
+
+Para parar o monitoramento do mongodb (caminho da pasta):
+CTRL + C
+
+Remover todos os bancos de dados, ao mesmo tempo (preservando as configurações originais):
+Mongo().getDBNames().forEach(function(db){
+    if(['admin', 'config', 'local'].indexOf(db) <0 ){
+        Mongo().getDB(db).dropDatabase();
+    }
+});
+
+Criando mais um documento na collection acima:
+db.pessoas.insertOne({ nome: "Nicolle", idade:19 })
+
+Exibir documentos:
+db.create.find()
+
+Criando vários documentos ao mesmo tempo:
+db.provas.insertMany([
+    { nome: "Nicolle", notas: [10, 8, 8] },
+    { nome: "Samuel", notas: [10, 8, 8] }
+])
+
+Vendo os documentos:
+db.provas.find()
+
+Criando um documento com o próprio id:
+db.provas.insertOne({_id: "100", nome: "Leonardo", notas: [9,7,8] })
+
+Vendo os documentos:
+db.provas.find()
+
+Criar um novo banco chamado Livros:
+use livros
+
+Excluindo o banco de dados acima:
+db.dropDatabase()
+
+Comando para criar um banco e collection, importando dados (no caminho da pasta):
+mongoimport --db biblioteca --collection livros --file livros-tecnologia.json --jsonArray
+
+Ver todos os registros de forma organizada:
+db.livros.find().pretty()
+
+Comando para buscar um dado específico:
+db.livros.find({numerodepaginas: 340 })
+
+Comando para buscar documento entre mais de um valore exato:
+db.livros.find({ numerodepaginas: {$in:[200, 280]}})
+
+Comando equivalente ao AND (as duas informações precisam ser verdadeiras):
+db.livros.find({ numerodepaginas: 200, autor: "Aline Fernandes" }).pretty()
+db.livros.find({ numerodepaginas: 280, autor: "Aline Fernandes" }).pretty()
+
+Buscar greater than, ou seja, maior que:
+db.livros.find({numerodepaginas: {$gt: 300}}).pretty()
+
+Buscar less than, ou seja, menor que:
+db.livros.find({numerodepaginas: {$lt: 300}}).pretty()
+
+Comando esquivalente ao OR:
+db.livros.find({$or: [{numerodepaginas: {$lt: 290}}, {id: {$gt: 40}}]}).pretty()
+
+Contando a quantidade de dados:
+db.livros.find({ numerodepaginas: {$gt: 285}}).count()
+
+Atualizando dados com método updateOne:
+db.livros.updateOne({ id: 47 }, {$set: {numerodepaginas: 340}})
+
+Confirmando a alteração:
+db.livros.find({ id: 47 })
+
+Atualizando dados com método updateOne:
+db.livros.updateOne({ id: 47 }, {$set: {numerodepaginas: 415}})
+
+Buscar um documento específico:
+db.livros.find({ numerodepaginas: 260 })
+
+Atualizando vários documentos ao mesmo tempo:
+db.livros.updateMany({ numerodepaginas: 260 }, {$set: { numerodepaginas: 262 }})
+
+Buscar um documento específico:
+db.livros.find({ numerodepaginas: 262 })
+
+Atualizando vários documentos ao mesmo tempo:
+db.livros.updateMany({ numerodepaginas: 262 }, {$set: { numerodepaginas: 260 }})
+
+Atualizando documento usando update para inserir um valor para a chave que não existe:
+db.livros.updateMany({ datadapublicacao: '2017-03-11' }, {$set: { qtdvendas: 5 }})
+
+Buscar um documento específico:
+db.livros.find({ datadapublicacao: '2017-03-11' })
+
+Criando mais um banco de dados:
+use escola
+
+Criando collection e inserindo document:
+db.alunos.insertOne({ id: 01, nome: "José", turma: "A-tarde" })
+
+Buscando document:
+db.alunos.find()
+
+Comando para substituir todos os dados de uma vez:
+db.alunos.replaceOne({ id: 01 }, {trancamento: true})
+
+Buscando document:
+db.alunos.find()
+
+Criando uma collection com array:
+db.materias.insertOne({id: 01, tipos: ["matematica", "portugues"]})
+
+Buscando document:
+db.materias.find()
+
+Atualizar o array, inserindo uma matéria no final:
+db.materias.updateOne({id: 1}, {$push: {tipos: "geografia"}})
+
+Buscando document:
+db.materias.find()
+
+Inserindo 3 novos documentos:
+db.alunos.insertOne({id: 2, nome: "Jose"})
+db.alunos.insertOne({id: 3, nome: "Priscila"})
+db.alunos.insertOne({id: 4, nome: "Jamile"})
+
+Buscando document:
+db.alunos.find()
+
+Deletar com um document específico:
+db.alunos.deleteOne({id: 4})
+
+Buscando document:
+db.alunos.find()
+
+Inserindo mais dois documents:
+db.alunos.insertOne({id: 5, nome: "Fernando", categoria: "Aprovado"})
+db.alunos.insertOne({id: 5, nome: "Fabiola", categoria: "Aprovado"})
+
+Buscando document:
+db.alunos.find()
+
+Atualizando o dado de um aluno (um document):
+db.alunos.updateOne({ nome: "Fabiola" }, {$set: {id: 6}})
+
+Buscando document:
+db.alunos.find()
+
+Deletando vários documents com um dado em comum:
+db.alunos.deleteMany({categoria: "Aprovado"})
+
+Buscando document:
+db.alunos.find()
+
+Removendo todos os documents da collection de uma só vez:
+db.alunos.deleteMany({})
+
+Buscando document:
+db.alunos.find()
+
+Exibindo as collections:
+show collections
+
+Deletando as collections:
+db.alunos.drop()
+db.materias.drop()
+
+Exibindo as collections:
+show collections
+
+Exibindo os databases:
+show dbs
+
+Excluindo o banco de dados escola:
+db.dropDatabase()
+
+Acessar o banco meuBanco e deletar:
+use meuBanco
+db.dropDatabase()
+
+Acessar o banco biblioteca e deletar:
+use biblioteca
+db.dropDatabase()
+
+Criando novamente o database escola:
+use escola
+
+Criando um usuário que somente lê e escreve (pode deletar dados, mas não pode deletar collections ou dbs):
+db.createUser({
+    user: "alunoUser",
+    pwd: "senha123",
+    roles: [
+        { role: "readWrite", db: "escola" }
+    ]
+})
+
+Criando um usuário que somente lê:
+db.createUser({
+    user: "alunoLeitor",
+    pwd: "senhaLeitura",
+    roles: [
+        { role: "read", db: "escola" }
+    ]
+})
+
+Listando os usuários existentes no banco:
+db.getUsers()
+
+Deletando usuários existentes do banco:
+db.dropUser("alunoUser")
+db.dropUser("alunoLeitor")
+
+Deletando todos os usuários ao mesmo tempo:
+db.getUsers().users.forEach(u => { db.dropUser(u.user)})
+
+Listando os usuários existentes no banco:
+db.getUsers()
+
+Acessar o admin:
+use admin
+
+Criando um usuário admin, acesso a todas as funções:
+db.createUser({
+    user: "admin",
+    pwd: "SenhaMuitoForte123!",
+    roles: [
+        { role: "root", db: "admin" }
+    ]
+})
+
+Excluir esse usuário do meu admin:
+db.dropUser("admin")
+
+Listando os usuários existentes no banco:
+db.getUsers()

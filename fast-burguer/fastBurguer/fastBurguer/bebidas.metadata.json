@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"4d03e256a30f425cb8b2296928c002d9","collectionName":"bebidas","type":"collection"}
